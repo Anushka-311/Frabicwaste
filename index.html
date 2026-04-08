@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reweave - Artisanal Lifestyle Goods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">
+        <img src="product image/logosmall.png" alt="Reweave logo" class="logo-icon" />
+        Reweave
+      </a>
+      <nav class="main-nav">
+        <a href="#home">Home</a>
+        <a href="shopping.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+      <div class="header-actions">
+        <form class="search-form" action="#" method="get">
+          <input type="search" name="q" placeholder="Search products..." aria-label="Search products" />
+          <button type="submit" class="btn btn-secondary">Search</button>
+        </form>
+        <a href="cart.html" class="btn btn-primary">Cart (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero" style="background-image: url('product image/bg.jpeg');">
+      <div class="container hero-content">
+        <h1><p>ReWeave: Every thread we weave carries a story worth sharing. </p>
+        </h1>
+        <div class="hero-actions">
+          <a href="shopping.html" class="btn btn-primary">Shop Collections</a>
+          <a href="about.html" class="btn btn-secondary">Our story</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section-dark">
+      <div class="container section-head">
+        <h2>Collections</h2>
+        <p>Handpicked artisanal products for everyday life and thoughtful gifting.</p>
+      </div>
+      <div class="grid cards">
+        <article class="card product-category" data-category="tote">
+          <img src="product image/5.jpeg" alt="Tote Bags" />
+          <h3>Tote Bags</h3>
+          <p>Sturdy, eco-friendly totes in vibrant prints and premium cotton canvas.</p>
+        </article>
+        <article class="card product-category" data-category="clocks">
+          <img src="product image/7.jpeg" alt="Clocks" />
+          <h3>Clocks</h3>
+          <p>Minimal and statement wall clocks, crafted to elevate home workspaces and living rooms.</p>
+        </article>
+        <article class="card product-category" data-category="coasters">
+          <img src="product image/1.avif" alt="Coasters" />
+          <h3>Coasters</h3>
+          <p>Durable coasters with smart designs to protect surfaces and add charm.</p>
+        </article>
+        <article class="card product-category" data-category="pouches">
+          <img src="product image/2.avif" alt="Pouches" />
+          <h3>Pouches</h3>
+          <p>Multi-use zipped pouches for makeup, stationery, and travel essentials.</p>
+        </article>
+        <article class="card product-category" data-category="bookmarks">
+          <img src="product image/8.jpeg" alt="Bookmarks" />
+          <h3>Bookmarks</h3>
+          <p>Elegant bookmarks made from premium materials for readers and collectors.</p>
+        </article>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section id="contact" class="section-cta">
+      <div class="container cta-content">
+        <h2>Let’s build your digital experience</h2>
+        <p>Send your brief or schedule a call, and we’ll return a project proposal in 24 hours.</p>
+        <a href="mailto:hello@example.com" class="btn btn-primary">Contact Us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Reweave</h4>
+        <p>Handcrafted home goods and giftables with a modern artisan ethos.</p>
+      </div>
+      <div>
+        <h5>Products</h5>
+        <a href="#services">Tote Bags</a>
+        <a href="#services">Clocks</a>
+        <a href="#services">Coasters</a>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p>Email: hello@reweave.com</p>
+        <p>Phone: +91 9876 543 210</p>
+      </div>
+      <div>
+        <h5>Follow</h5>
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Reweave. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const productCards = document.querySelectorAll('.product-card');
+    const collectionCards = document.querySelectorAll('.product-category');
+
+    function setActiveButton(selectedButton) {
+      categoryButtons.forEach((button) => button.classList.toggle('active', button === selectedButton));
+    }
+
+    function showProducts(filter) {
+      productCards.forEach((card) => {
+        const cat = card.dataset.category;
+        card.style.display = filter === 'all' || cat === filter ? 'block' : 'none';
+      });
+    }
+
+    categoryButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        setActiveButton(button);
+        showProducts(filter);
+        document.getElementById('shopping').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    collectionCards.forEach((card) => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', () => {
+        const category = card.dataset.category;
+        window.location.href = 'shopping.html?filter=' + category;
+      });
+    });
+
+    // initialize all products visible
+    showProducts('all');
+  </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping - Reweave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="product image/logosmall.png" alt="Reweave logo" class="logo-icon" />
+        Reweave
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="shopping.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+      <div class="header-actions">
+        <form class="search-form" action="#" method="get">
+          <input type="search" name="q" placeholder="Search products..." aria-label="Search products" />
+          <button type="submit" class="btn btn-secondary">Search</button>
+        </form>
+        <a href="cart.html" class="btn btn-primary">Cart (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="shopping" class="section-light">
+      <div class="container section-head">
+        <h2>Shopping</h2>
+        <p>Browse products by category. Click a category above to filter automatically.</p>
+      </div>
+      <div class="category-filters">
+        <button class="category-btn active" data-filter="all">All</button>
+        <button class="category-btn" data-filter="tote">Tote Bags</button>
+        <button class="category-btn" data-filter="clocks">Clocks</button>
+        <button class="category-btn" data-filter="coasters">Coasters</button>
+        <button class="category-btn" data-filter="pouches">Pouches</button>
+        <button class="category-btn" data-filter="bookmarks">Bookmarks</button>
+      </div>
+      <div class="grid product-grid" id="productGrid">
+        <article class="product-card" data-category="tote">
+          <img src="All/Tote/3.avif" alt="Classic Canvas Tote" />
+          <h3>Classic Canvas Tote</h3>
+          <p>Eco-friendly bag with durable straps and a print design.</p>
+          
+        </article>
+        <article class="product-card" data-category="clocks">
+          <img src="All/clock/9.jpeg" alt="Minimal Wall Clock" />
+          <h3>Minimal Wall Clock</h3>
+          <p>Elegant wooden clock for living room and office.</p>
+        </article>
+        <article class="product-card" data-category="coasters">
+          <img src="All/coster/6.jpeg" alt="Art Coaster Set" />
+          <h3>Art Coaster Set</h3>
+          <p>Ceramic coasters in stylish prints.</p>
+        </article>
+        <article class="product-card" data-category="pouches">
+          <img src="All/pouch/4.avif" alt="Zip Pouch" />
+          <h3>Zip Pouch</h3>
+          <p>Compact pouch ideal for travel and stationery.</p>
+        </article>
+        <article class="product-card" data-category="bookmarks">
+          <img src="All/bookmark/8.jpeg" alt="Bookmark" />
+          <h3>Premium Bookmark</h3>
+          <p>Metal bookmark with leather tassel.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Reweave</h4>
+        <p>Handcrafted home goods and giftables with a modern artisan ethos.</p>
+      </div>
+      <div>
+        <h5>Products</h5>
+        <a href="index.html#services">Tote Bags</a>
+        <a href="index.html#services">Clocks</a>
+        <a href="index.html#services">Coasters</a>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p>Email: hello@reweave.com</p>
+        <p>Phone: +91 9234556584</p>
+      </div>
+      <div>
+        <h5>Follow</h5>
+        <a href="#">Instagram-reweave</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Reweave. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    function setActiveButton(selectedButton) {
+      categoryButtons.forEach((button) => button.classList.toggle('active', button === selectedButton));
+    }
+
+    function showProducts(filter) {
+      productCards.forEach((card) => {
+        const cat = card.dataset.category;
+        card.style.display = filter === 'all' || cat === filter ? 'block' : 'none';
+      });
+    }
+
+    categoryButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        setActiveButton(button);
+        showProducts(filter);
+      });
+    });
+
+    // initialize all products visible
+    showProducts('all');
+
+    // check for filter in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const filter = urlParams.get('filter');
+    if (filter) {
+      const target = [...categoryButtons].find((btn) => btn.dataset.filter === filter);
+      if (target) {
+        target.click();
+      }
+    }
+  </script>
+</body>
+</html>
